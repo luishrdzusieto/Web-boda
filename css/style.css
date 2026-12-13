@@ -688,10 +688,9 @@ a { color: inherit; text-underline-offset: 0.2em; }
 }
 .moment:last-child { padding-bottom: 0; }
 
-.moment__art { width: 5.5rem; height: 7.6rem; padding: 0 0.5rem 1.1rem; display: flex; align-items: flex-end; justify-content: center; background: var(--paper); }
+/* Todos los dibujos en la misma caja cuadrada: misma escala visual */
+.moment__art { width: 9rem; height: 9rem; padding: 0.4rem 0.4rem 1.1rem; display: flex; align-items: flex-end; justify-content: center; background: var(--paper); box-sizing: border-box; }
 .moment__art svg { width: 100%; height: 100%; }
-.moment__art--wide { width: 9.5rem; }
-.moment__art--slim { width: 3.4rem; }
 
 .moment__head {
   display: grid;

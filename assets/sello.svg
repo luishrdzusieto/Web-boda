@@ -1,4 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="87 43 699 695">
+<defs><filter id="papel" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="7" result="fino"/>
+<feColorMatrix in="fino" type="matrix" values="0 0 0 0 0.30  0 0 0 0 0.26  0 0 0 0 0.16  0 0 0 0.22 0" result="grano"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.004 0.006" numOctaves="4" seed="3" result="grueso"/>
+<feDiffuseLighting in="grueso" surfaceScale="28" lighting-color="#fff" result="relieve"><feDistantLight azimuth="235" elevation="58"/></feDiffuseLighting>
+<feComposite in="SourceGraphic" in2="relieve" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="arrugas"/>
+<feComposite in="arrugas" in2="SourceGraphic" operator="arithmetic" k1="0" k2="0.55" k3="0.45" k4="0.02" result="papel"/>
+<feComposite in="grano" in2="SourceGraphic" operator="in" result="granodentro"/>
+<feMerge><feMergeNode in="papel"/><feMergeNode in="granodentro"/></feMerge>
+<feComposite in2="SourceGraphic" operator="in"/>
+</filter></defs>
+<g filter="url(#papel)">
 <circle cx="429.5" cy="397.0" r="341.0" fill="#b6b27c"/>
 <g transform="scale(0.3333333)"><g transform="translate(0.000000,2349.000000) scale(0.100000,-0.100000)" fill="#500e2a"><path d="M10942 22117 c-32 -34 -28 -47 38 -112 33 -33 60 -66 60 -75 0 -20
 251 -270 271 -270 9 0 22 -7 29 -15 7 -8 20 -15 30 -15 10 0 23 -7 30 -15 7
@@ -1442,4 +1454,5 @@ m631 6 c0 -33 -52 -40 -89 -13 -43 31 -33 44 32 41 53 -3 57 -5 57 -28z m455
 -10 0 -23 7 -30 15 -7 8 -20 15 -29 15 -23 1 -91 67 -91 89 0 10 -7 24 -15 31
 -16 13 -21 60 -6 60 5 0 21 -13 34 -30 14 -16 30 -30 36 -30 17 0 13 27 -4 34
 -20 7 -19 32 3 61 20 28 37 32 46 10z"/></g></g>
+</g>
 </svg>

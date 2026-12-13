@@ -719,6 +719,12 @@ a { color: inherit; text-underline-offset: 0.2em; }
 
 /* ───────────── 6 · Asistencia ───────────── */
 
+.rsvp {
+  /* Velo claro para que el dibujo y el texto se lean sobre la foto */
+  background:
+    linear-gradient(rgb(253 244 244 / 0.42), rgb(253 244 244 / 0.28)),
+    var(--pink) url("../assets/brindas.jpg") center / cover no-repeat;
+}
 .rsvp__art { width: min(56vw, 14rem); margin-bottom: 2.25rem; }
 .rsvp .section-title { color: var(--wine); }
 .rsvp__lead { margin-top: 1.25rem; font-size: 1.15rem; max-width: 22rem; }

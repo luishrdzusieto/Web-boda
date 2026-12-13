@@ -795,8 +795,7 @@ a { color: inherit; text-underline-offset: 0.2em; }
 /* ───────────── Cierre ───────────── */
 
 .closing { padding-top: 4.5rem; padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
-.closing__car { width: 4.25rem; margin-bottom: 2.5rem; }
-.closing__words { width: min(80vw, 20rem); }
+.closing__toast { width: min(68vw, 16rem); height: auto; margin-inline: auto; }
 .closing__sign {
   margin-top: 1.75rem;
   display: grid;

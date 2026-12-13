@@ -1,4 +1,5 @@
 /* Adri y Luis · 28.08.2027 */
+window.__boda = true;
 
 // ─── Datos que hay que completar ────────────────────────────────────────────
 const CONFIG = {
@@ -6,11 +7,18 @@ const CONFIG = {
   boda: '2027-08-28T12:30:00+02:00',
   // Enlace al formulario de confirmación. Mientras esté vacío, el botón avisa de que llegará pronto.
   formulario: '',
+  // Enlaces de Google Maps (en Maps: Compartir → Copiar enlace). Vacíos = botón en espera.
+  mapsIglesia: '',
+  mapsFinca: '',
+  // Enlaces de reserva de cada hotel, en el mismo orden que en la página.
+  hoteles: ['', ''],
 };
 // ────────────────────────────────────────────────────────────────────────────
 
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root = document.documentElement;
+// Si la página tardó tanto en cargar que pasó a modo sin animaciones, se queda así.
+const staticMode = root.classList.contains('no-js');
+const reduceMotion = staticMode || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
 /* ─── Sobre ─── */
@@ -18,6 +26,7 @@ function setupEnvelope() {
   const stage = document.getElementById('sobre');
   const main = document.getElementById('invitacion');
   if (!stage) return;
+  if (staticMode) { stage.remove(); return; }
 
   root.classList.add('is-sealed');
   main.inert = true;
@@ -43,6 +52,7 @@ function setupEnvelope() {
     }, total);
   };
   button.addEventListener('click', open);
+  document.getElementById('sobre-env').addEventListener('click', open);
 }
 
 /* ─── Ilustraciones que se dibujan ───
@@ -206,6 +216,63 @@ function setupCountdown() {
   tick();
 }
 
+/* ─── Enlaces externos (Maps y hoteles) ─── */
+function setupLinks() {
+  document.querySelectorAll('[data-link]').forEach((link) => {
+    const url = link.dataset.link.split('.').reduce((o, k) => (o == null ? o : o[k]), CONFIG);
+    if (url) {
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      return;
+    }
+    link.setAttribute('aria-disabled', 'true');
+    link.addEventListener('click', (e) => e.preventDefault());
+    const note = document.createElement('span');
+    note.className = 'link-pending';
+    note.innerHTML = '<span class="ph">[enlace pendiente]</span>';
+    link.insertAdjacentElement('afterend', note);
+  });
+}
+
+/* ─── Hilo del itinerario: se dibuja al ritmo del scroll ─── */
+function setupThread() {
+  const wrap = document.querySelector('.timeline');
+  const svg = wrap && wrap.querySelector('.timeline__thread');
+  if (!svg) return;
+  const path = svg.querySelector('path');
+
+  const build = () => {
+    const h = wrap.offsetHeight;
+    svg.setAttribute('viewBox', `0 0 40 ${h}`);
+    let d = 'M20 0';
+    const step = 90;
+    for (let y = 0, i = 0; y < h; y += step, i++) {
+      const y2 = Math.min(y + step, h);
+      const dx = i % 2 ? -7 : 7;
+      d += ` C ${20 + dx} ${y + step * 0.33}, ${20 + dx} ${y + step * 0.66}, 20 ${y2}`;
+    }
+    path.setAttribute('d', d);
+  };
+  build();
+  new ResizeObserver(build).observe(wrap);
+
+  if (reduceMotion) return;
+  path.style.strokeDashoffset = '1';
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const r = wrap.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const p = Math.min(1, Math.max(0, (vh * 0.72 - r.top) / r.height));
+    path.style.strokeDashoffset = String(1 - p);
+  };
+  const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+}
+
 /* ─── Confirmar asistencia ─── */
 function setupRsvp() {
   const link = document.getElementById('rsvp');
@@ -258,4 +325,6 @@ setupEnvelope();
 setupReveal();
 setupCountdown();
 setupRsvp();
+setupLinks();
+setupThread();
 setupCopy();

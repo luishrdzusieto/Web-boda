@@ -17,7 +17,7 @@
   <link rel="preload" href="assets/fonts/instrument-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/italiana-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
-  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+  <script>document.documentElement.classList.replace('no-js', 'js');setTimeout(function(){if(!window.__boda){document.documentElement.classList.replace('js','no-js');document.documentElement.classList.remove('is-sealed');}},4000);</script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -25,22 +25,26 @@
   <!-- 0 · Sobre: se muestra cada vez que se abre el enlace -->
   <div class="seal-stage" id="sobre" role="dialog" aria-modal="true" aria-labelledby="sobre-titulo">
     <p class="visually-hidden" id="sobre-titulo">Invitación de boda de Adri y Luis</p>
-    <button class="envelope" type="button" id="abrir" aria-describedby="abrir-texto">
-      <span class="envelope__back" aria-hidden="true"></span>
-      <span class="envelope__letter" aria-hidden="true">
+    <div class="envelope" id="sobre-env" aria-hidden="true">
+      <span class="envelope__back"></span>
+      <span class="envelope__letter">
         <span class="envelope__letter-names">Adri <i>y</i> Luis</span>
         <span class="envelope__letter-date">28 · 08 · 2027</span>
       </span>
-      <svg class="envelope__front" viewBox="0 0 300 206" preserveAspectRatio="none" aria-hidden="true">
+      <svg class="envelope__front" viewBox="0 0 300 206" preserveAspectRatio="none">
         <path class="envelope__side" d="M0 0 L138 112 L0 206 Z"/>
         <path class="envelope__side" d="M300 0 L162 112 L300 206 Z"/>
         <path class="envelope__bottom" d="M0 206 L150 96 L300 206 Z"/>
       </svg>
-      <span class="envelope__to" aria-hidden="true">para ti</span>
-      <span class="envelope__flap" aria-hidden="true"></span>
-      <span class="envelope__seal" aria-hidden="true"><span>A<i>&amp;</i>L</span></span>
-    </button>
-    <p class="seal-stage__cta" id="abrir-texto">Toca el sobre para abrir tu invitación</p>
+      <span class="ink envelope__lily" data-ink="lily-line" data-stroke="6" data-pace="1800"></span>
+      <span class="envelope__to">para ti</span>
+      <span class="envelope__flap"></span>
+      <span class="envelope__seal">
+        <svg viewBox="0 0 100 100"><path class="envelope__seal-wax" d="M95.0 50.0 L96.3 53.0 L97.0 56.2 L96.6 59.3 L95.2 62.1 L93.1 64.6 L90.7 66.8 L88.4 68.9 L86.7 71.2 L85.6 73.8 L84.9 76.8 L84.2 80.0 L83.1 83.1 L81.4 85.8 L78.9 87.6 L75.8 88.6 L72.5 89.0 L69.3 89.1 L66.3 89.4 L63.6 90.2 L61.2 91.7 L58.7 93.6 L56.0 95.6 L53.1 97.1 L50.0 97.6 L46.9 97.1 L44.0 95.6 L41.3 93.6 L38.8 91.7 L36.4 90.2 L33.7 89.4 L30.7 89.1 L27.5 89.0 L24.2 88.6 L21.1 87.6 L18.6 85.8 L16.9 83.1 L15.8 80.0 L15.1 76.8 L14.4 73.8 L13.3 71.2 L11.6 68.9 L9.3 66.8 L6.9 64.6 L4.8 62.1 L3.4 59.3 L3.0 56.2 L3.7 53.0 L5.0 50.0 L6.5 47.2 L7.8 44.4 L8.4 41.7 L8.3 38.8 L7.9 35.7 L7.5 32.4 L7.7 29.1 L8.8 26.2 L10.8 23.8 L13.5 22.0 L16.5 20.7 L19.5 19.5 L22.0 18.1 L24.1 16.2 L25.8 13.8 L27.5 11.0 L29.5 8.3 L31.9 6.2 L34.7 5.0 L37.9 4.8 L41.1 5.4 L44.3 6.4 L47.2 7.3 L50.0 7.6 L52.8 7.3 L55.7 6.4 L58.9 5.4 L62.1 4.8 L65.3 5.0 L68.1 6.2 L70.5 8.3 L72.5 11.0 L74.2 13.8 L75.9 16.2 L78.0 18.1 L80.5 19.5 L83.5 20.7 L86.5 22.0 L89.2 23.8 L91.2 26.2 L92.3 29.1 L92.5 32.4 L92.1 35.7 L91.7 38.8 L91.6 41.7 L92.2 44.4 L93.5 47.2 Z"/><path class="envelope__seal-ring" d="M85.2 50.0 C 85 62, 77 76, 62 81.5 C 48 86, 30 81, 22 69 C 15 58, 16 42, 24 30 C 32 19, 47 14, 60 17 C 74 20, 85 32, 85.2 50.0 Z"/></svg>
+        <span>A<i>&amp;</i>L</span>
+      </span>
+    </div>
+    <button class="button seal-stage__open" type="button" id="abrir">Abrir invitación</button>
   </div>
 
   <main id="invitacion">
@@ -121,7 +125,7 @@
         <div><dt>Dirección</dt><dd><span class="ph">[Calle y número, ciudad]</span></dd></div>
         <div><dt>Hora</dt><dd><span class="ph">[12:30 h]</span></dd></div>
       </dl>
-      <a class="button rise" data-maps="iglesia" href="https://www.google.com/maps/search/?api=1&amp;query=Iglesia%20de%20los%20Marianistas" target="_blank" rel="noopener">
+      <a class="button rise" data-link="mapsIglesia" href="#iglesia">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>
         Cómo llegar
       </a>
@@ -143,7 +147,7 @@
         <div><dt>Dirección</dt><dd><span class="ph">[Camino o carretera, municipio]</span></dd></div>
         <div><dt>Hora</dt><dd><span class="ph">[14:30 h]</span></dd></div>
       </dl>
-      <a class="button rise" data-maps="finca" href="https://www.google.com/maps/search/?api=1&amp;query=Finca" target="_blank" rel="noopener">
+      <a class="button rise" data-link="mapsFinca" href="#finca">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>
         Cómo llegar
       </a>
@@ -153,7 +157,9 @@
     <section class="card card--paper itinerary" id="itinerario" aria-labelledby="itinerario-titulo">
       <h2 class="section-title rise" id="itinerario-titulo">El gran día</h2>
       <p class="section-aside rise">28 de agosto, de principio a fin</p>
-      <ol class="timeline">
+      <div class="timeline">
+        <svg class="timeline__thread" aria-hidden="true" focusable="false"><path pathLength="1"/></svg>
+        <ol class="timeline__list">
         <li class="moment rise">
           <span class="ink moment__art" data-ink="candle" data-stroke="7"></span>
           <h3 class="moment__head"><span class="moment__time"><span class="ph">[12:00]</span></span>
@@ -167,7 +173,7 @@
         <li class="moment rise">
           <span class="ink moment__art moment__art--wide" data-ink="car" data-stroke="6"></span>
           <h3 class="moment__head"><span class="moment__time"><span class="ph">[13:45]</span></span>
-            <span class="moment__what">Traslado a la finca</span></h3>
+            <span class="moment__what"><span class="ph">[Traslado a la finca]</span></span></h3>
         </li>
         <li class="moment rise">
           <span class="ink moment__art moment__art--slim" data-ink="flute" data-stroke="6"></span>
@@ -177,14 +183,15 @@
         <li class="moment rise">
           <span class="ink moment__art moment__art--wide" data-ink="citrus" data-stroke="7"></span>
           <h3 class="moment__head"><span class="moment__time"><span class="ph">[16:30]</span></span>
-            <span class="moment__what">Banquete</span></h3>
+            <span class="moment__what"><span class="ph">[Banquete]</span></span></h3>
         </li>
         <li class="moment rise">
           <span class="ink moment__art" data-ink="tower" data-stroke="5"></span>
           <h3 class="moment__head"><span class="moment__time"><span class="ph">[19:30]</span></span>
-            <span class="moment__what">Fiesta</span></h3>
+            <span class="moment__what"><span class="ph">[Fiesta]</span></span></h3>
         </li>
       </ol>
+      </div>
     </section>
 
     <!-- 6 · Confirmar asistencia -->
@@ -215,7 +222,7 @@
     <!-- 8 · Hoteles -->
     <section class="card card--blush hotels" id="hoteles" aria-labelledby="hoteles-titulo">
       <h2 class="section-title rise" id="hoteles-titulo">Dónde dormir</h2>
-      <p class="hotels__lead rise">Hemos acordado un descuento en estos hoteles. Menciona el código al reservar.</p>
+      <p class="hotels__lead rise">Hemos acordado un descuento en estos hoteles. <span class="ph">[Menciona el código al reservar.]</span></p>
       <ul class="hotel-list">
         <li class="hotel rise">
           <h3 class="hotel__name"><span class="ph">[Nombre del hotel]</span></h3>
@@ -226,7 +233,7 @@
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="12" rx="2"/><path d="M15.5 8.5V5.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2"/></svg>
               <span data-label>Copiar código</span>
             </button>
-            <a class="button button--small button--quiet" href="#hoteles"><span class="ph">[Reservar]</span></a>
+            <a class="button button--small button--quiet" data-link="hoteles.0" href="#hoteles">Reservar</a>
           </div>
         </li>
         <li class="hotel rise">
@@ -238,7 +245,7 @@
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="12" rx="2"/><path d="M15.5 8.5V5.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2"/></svg>
               <span data-label>Copiar código</span>
             </button>
-            <a class="button button--small button--quiet" href="#hoteles"><span class="ph">[Reservar]</span></a>
+            <a class="button button--small button--quiet" data-link="hoteles.1" href="#hoteles">Reservar</a>
           </div>
         </li>
       </ul>

@@ -528,8 +528,8 @@ a { color: inherit; text-underline-offset: 0.2em; }
 }
 .calendar__grid th {
   padding-bottom: 0.75rem;
-  letter-spacing: 0.04em;
   color: var(--pink-soft);
+  text-transform: lowercase;
 }
 .calendar__grid td {
   height: 2.7rem;
@@ -628,11 +628,12 @@ a { color: inherit; text-underline-offset: 0.2em; }
 .account__label,
 .countdown__unit small,
 .calendar__grid th {
-  font-family: var(--sans);
-  font-weight: 600;
-  font-size: 0.78rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-family: var(--script);
+  font-weight: 400;
+  font-size: 0.82rem;
+  line-height: 1.7;
+  letter-spacing: 0;
+  text-transform: none;
 }
 .place__facts dd { margin-top: 0.2rem; font-size: 1.15rem; }
 

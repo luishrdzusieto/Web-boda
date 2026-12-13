@@ -731,7 +731,12 @@ a { color: inherit; text-underline-offset: 0.2em; }
 
 /* ───────────── 7 · Cuenta ───────────── */
 
-.gift__art { width: 3.4rem; margin-bottom: 2rem; }
+.gift {
+  position: relative;
+  /* La acuarela asoma por detrás de la tarjeta de la cuenta */
+  background: #fbf2ed url("../assets/flor.jpg") left bottom / auto 92% no-repeat;
+}
+.gift .account { background: rgb(253 248 244 / 0.8); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); outline-color: rgb(124 51 65 / 0.22); }
 .gift .section-title { font-size: clamp(2.2rem, 9.5vw, 3rem); }
 .gift__lead { margin-top: 1.25rem; max-width: 24rem; }
 

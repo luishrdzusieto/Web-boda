@@ -408,7 +408,6 @@ a { color: inherit; text-underline-offset: 0.2em; }
 .names span { display: inline-block; }
 .names__and {
   font-size: 0.6em;
-  color: var(--olive);
 }
 
 .cover-date {

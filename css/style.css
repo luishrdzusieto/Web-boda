@@ -688,9 +688,23 @@ a { color: inherit; text-underline-offset: 0.2em; }
 }
 .moment:last-child { padding-bottom: 0; }
 
-/* Todos los dibujos en la misma caja cuadrada: misma escala visual */
-.moment__art { width: 9rem; height: 9rem; padding: 0.4rem 0.4rem 1.1rem; display: flex; align-items: flex-end; justify-content: center; background: var(--paper); box-sizing: border-box; }
+/* Cada dibujo con el tamaño visual de los anillos (ajustado a ojo por forma) */
+.moment__art {
+  --w: 8.2rem; --h: 6rem;
+  width: calc(var(--w) + 0.8rem);
+  height: calc(var(--h) + 1.5rem);
+  padding: 0.4rem 0.4rem 1.1rem;
+  display: flex; align-items: flex-end; justify-content: center;
+  background: var(--paper);
+  box-sizing: border-box;
+}
 .moment__art svg { width: 100%; height: 100%; }
+.moment__art[data-ink="church"]    { --w: 7.8rem; --h: 9.25rem; }
+.moment__art[data-ink="car-cans"]  { --w: 7.5rem; --h: 7.5rem; }
+.moment__art[data-ink="champagne"] { --w: 5.7rem; --h: 7.5rem; }
+.moment__art[data-ink="banquet"]   { --w: 9.4rem; --h: 9.7rem; }
+.moment__art[data-ink="disco"]     { --w: 5.4rem; --h: 6.9rem; }
+.moment__art[data-ink="the-end"]   { --w: 6.4rem; --h: 10.7rem; }
 
 .moment__head {
   display: grid;

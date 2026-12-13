@@ -333,7 +333,7 @@ a { color: inherit; text-underline-offset: 0.2em; }
 
 .envelope__to {
   z-index: 2;
-  left: 0; right: 0; bottom: 11%;
+  left: 0; right: 0; bottom: 3.5%;
   font-family: var(--script);
   font-size: calc(var(--w) * 0.05);
   color: var(--olive);
@@ -353,25 +353,14 @@ a { color: inherit; text-underline-offset: 0.2em; }
 }
 
 .envelope__seal {
-  left: 50%; top: 61%;
+  left: 50%; top: 58%;
   translate: -50% -50%;
   z-index: 4;
-  display: grid;
-  place-items: center;
-  width: calc(var(--w) * 0.19);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #fffdf9;
-  color: var(--olive);
-  font-family: var(--serif);
-  font-size: calc(var(--w) * 0.075);
-  line-height: 1;
-  padding-top: 0.05em;
-  white-space: nowrap;
-  box-shadow: 0 1px 3px rgb(110 92 60 / 0.25), inset 0 0 0 calc(var(--w) * 0.012) #fffdf9, inset 0 0 0 calc(var(--w) * 0.016) rgb(88 80 32 / 0.55);
+  width: calc(var(--w) * 0.38);
+  height: auto;
+  filter: drop-shadow(0 2px 3px rgb(40 4 18 / 0.28));
   transition: transform 0.35s var(--ease-out), opacity 0.3s ease;
 }
-.envelope__seal i { font-style: italic; font-size: 0.85em; margin: 0 0.04em; }
 
 .envelope__lily {
   left: 7%; bottom: 9%;

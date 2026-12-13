@@ -235,10 +235,14 @@ a { color: inherit; text-underline-offset: 0.2em; }
   justify-items: center;
   gap: 2.5rem;
   padding: var(--gutter);
-  --raya: clamp(2.25rem, 11vw, 3.5rem);
+  /* Rayas tono sobre tono, anchos algo irregulares como un toldo pintado */
+  --raya-clara: color-mix(in oklab, var(--burgundy) 74%, var(--pink));
   background:
-    repeating-linear-gradient(90deg, var(--burgundy) 0 var(--raya), #fffdf9 var(--raya) calc(var(--raya) * 2))
-    center / calc(var(--raya) * 2) 100%;
+    repeating-linear-gradient(90deg,
+      var(--burgundy) 0 2.1rem, var(--raya-clara) 2.1rem 3.5rem,
+      var(--burgundy) 3.5rem 5.6rem, var(--raya-clara) 5.6rem 6.9rem,
+      var(--burgundy) 6.9rem 9rem, var(--raya-clara) 9rem 10.2rem)
+    var(--burgundy);
   color: var(--olive);
   transition: opacity 0.7s ease, visibility 0s linear 0.7s;
   --cotton: #f5f0e6;

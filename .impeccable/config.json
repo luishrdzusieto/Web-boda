@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "instrument serif",
+        "createdAt": "2026-12-13T21:54:18.138Z",
+        "reason": "Free stand-in for The Silver Editorial from the couple's moodboard (condensed high-contrast serif); approved substitution"
+      }
+    ]
+  }
+}

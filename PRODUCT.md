@@ -16,7 +16,7 @@ Los invitados a la boda de Adri y Luis. Abren el enlace en el móvil, normalment
 
 ## Product Purpose
 
-Es la invitación digital de la boda: anuncia la boda de Adri y Luis el **viernes 28 de agosto de 2026**, transmite su tono y reúne toda la información práctica en una sola página móvil que se recorre con scroll. Éxito: los invitados confirman asistencia, llegan a la iglesia y a la finca sin preguntar, y encuentran la cuenta y los hoteles sin escribir a los novios.
+Es la invitación digital de la boda: anuncia la boda de Adri y Luis el **sábado 28 de agosto de 2027**, transmite su tono y reúne toda la información práctica en una sola página móvil que se recorre con scroll. Éxito: los invitados confirman asistencia, llegan a la iglesia y a la finca sin preguntar, y encuentran la cuenta y los hoteles sin escribir a los novios.
 
 ## Positioning
 
@@ -31,8 +31,8 @@ Es la invitación propia de la pareja, no una plantilla: lleva su logo ("brindem
 ## Capabilities and Constraints
 
 Secciones, en este orden (confirmado por los novios):
-1. Portada: "Adri y Luis", 28/08/2026 y elementos gráficos que pasarán los novios.
-2. Nota con un mensaje de los novios + cuenta atrás (días, horas, minutos) + calendario de agosto de 2026 con el día 28 señalado.
+1. Portada: "Adri y Luis", 28/08/2027 y elementos gráficos que pasarán los novios.
+2. Nota con un mensaje de los novios + cuenta atrás (días, horas, minutos) + calendario de agosto de 2027 con el día 28 señalado.
 3. Iglesia: foto o gráfico de Canva, nombre (Marianistas) y dirección, y un botón a Google Maps.
 4. Finca: misma estructura que la iglesia.
 5. Itinerario del día (iglesia, ceremonia, cóctel…).
@@ -42,7 +42,9 @@ Secciones, en este orden (confirmado por los novios):
 
 Interacciones que piden los novios (referencias: dos invitaciones de Instagram que no se han podido ver desde este entorno): un sobre que se abre al principio, ilustraciones de línea que se dibujan solas al hacer scroll y una aparición suave de cada sección.
 
-Idioma: solo español (deducido; pendiente de confirmar).
+Idioma: solo español (confirmado).
+
+El sobre se muestra cada vez que se abre el enlace (confirmado).
 
 Pendiente de los novios: ciudad y dirección exacta de la iglesia de los Marianistas; nombre y dirección de la finca; horarios del día; texto de la nota; IBAN y titular; hoteles, códigos de descuento y enlaces; URL del formulario de asistencia; elementos gráficos definitivos (portada, gráficos de iglesia y finca de Canva). Mientras no lleguen, la página usa marcadores claramente señalados.
 

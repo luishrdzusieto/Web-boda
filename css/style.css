@@ -394,23 +394,21 @@ a { color: inherit; text-underline-offset: 0.2em; }
 
 .names {
   margin-top: clamp(1.25rem, 4vh, 2.25rem);
-  font-family: var(--serif);
+  font-family: var(--script);
   font-weight: 400;
-  font-size: clamp(3.4rem, 17vw, 5.75rem);
-  line-height: 0.95;
-  letter-spacing: -0.015em;
+  font-size: clamp(2.2rem, 9.6vw, 3.4rem);
+  line-height: 1.5;
+  letter-spacing: 0;
   color: var(--burgundy);
   display: flex;
   justify-content: center;
   align-items: baseline;
-  gap: 0.18em;
+  gap: 0.3em;
 }
 .names span { display: inline-block; }
 .names__and {
-  font-family: var(--script);
-  font-size: 0.36em;
+  font-size: 0.6em;
   color: var(--olive);
-  translate: 0 -0.35em;
 }
 
 .cover-date {

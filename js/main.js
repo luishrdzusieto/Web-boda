@@ -8,8 +8,8 @@ const CONFIG = {
   // Enlace al formulario de confirmación. Mientras esté vacío, el botón avisa de que llegará pronto.
   formulario: '',
   // Enlaces de Google Maps (en Maps: Compartir → Copiar enlace). Vacíos = botón en espera.
-  mapsIglesia: '',
-  mapsFinca: '',
+  mapsIglesia: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0xd59153354120a8f:0xb1bd5e65a33918ac',
+  mapsFinca: 'https://www.google.com/maps/search/?api=1&query=Real+Club+de+Golf+La+Pe%C3%B1aza%2C+Zaragoza',
   // Enlaces de reserva de cada hotel, en el mismo orden que en la página.
   hoteles: ['', ''],
 };

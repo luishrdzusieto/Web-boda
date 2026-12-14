@@ -614,6 +614,13 @@ a { color: inherit; text-underline-offset: 0.2em; }
 }
 .place__art > .ink { width: 62%; }
 .place__art img { width: 100%; height: 100%; object-fit: cover; border-radius: 4px; }
+/* Ilustración apaisada sobre fondo blanco: se ve entera, sin recortar, y algo más ancha que el hueco */
+.place__art--photo { inset: 15% 11%; }
+.place__art--photo img { height: auto; object-fit: contain; border-radius: 0; }
+#iglesia .place__art--photo img { mix-blend-mode: multiply; } /* su fondo blanco se funde con el papel; la finca ya tiene fondo transparente */
+
+.place__name--long { font-size: clamp(2.1rem, 9vw, 2.75rem); }
+.place__name-sub { display: block; margin-top: 0.3rem; font-style: italic; font-size: 0.72em; }
 .place__pending {
   font-family: var(--sans);
   font-size: 0.82rem;

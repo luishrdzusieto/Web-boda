@@ -545,7 +545,10 @@ a { color: inherit; text-underline-offset: 0.2em; }
 .calendar__grid th {
   padding-bottom: 0.75rem;
   color: var(--pink-soft);
-  text-transform: lowercase;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.15rem;
+  line-height: 1.4;
 }
 .calendar__grid td {
   height: 2.7rem;
@@ -662,8 +665,7 @@ a { color: inherit; text-underline-offset: 0.2em; }
 }
 .place__facts dt,
 .account__label,
-.countdown__unit small,
-.calendar__grid th {
+.countdown__unit small {
   font-family: var(--script);
   font-weight: 400;
   font-size: 0.82rem;

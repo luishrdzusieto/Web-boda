@@ -428,13 +428,15 @@ a { color: inherit; text-underline-offset: 0.2em; }
 
 .cover-date {
   margin-top: 1.1rem;
-  font-family: var(--caps);
-  font-size: clamp(1rem, 4.6vw, 1.25rem);
-  letter-spacing: 0.32em;
-  padding-left: 0.32em;
-  color: var(--wine);  text-transform: uppercase;
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 7.4vw, 2rem);
+  line-height: 1.1;
+  letter-spacing: 0.08em;
+  padding-left: 0.08em;
+  color: var(--wine);
+  font-variant-numeric: lining-nums;
 }
-.cover-date span { display: block; font-size: 0.72em; letter-spacing: 0.4em; margin-bottom: 0.35rem; }
+.cover-date span { display: block; font-size: 0.6em; letter-spacing: 0.3em; padding-left: 0.3em; text-transform: uppercase; margin-bottom: 0.4rem; }
 
 .scroll-cue {
   margin-top: clamp(1.5rem, 5vh, 3rem);

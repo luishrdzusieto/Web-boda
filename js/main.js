@@ -245,10 +245,16 @@ function setupThread() {
   const build = () => {
     const h = wrap.offsetHeight;
     svg.setAttribute('viewBox', `0 0 40 ${h}`);
+    // El hilo termina detrás del último dibujo: nada asoma por debajo de «Fin»
+    const arts = wrap.querySelectorAll('.moment__art');
+    const last = arts[arts.length - 1];
+    const end = last
+      ? Math.min(h, last.getBoundingClientRect().top - wrap.getBoundingClientRect().top + last.offsetHeight * 0.5)
+      : h;
     let d = 'M20 0';
     const step = 90;
-    for (let y = 0, i = 0; y < h; y += step, i++) {
-      const y2 = Math.min(y + step, h);
+    for (let y = 0, i = 0; y < end; y += step, i++) {
+      const y2 = Math.min(y + step, end);
       const dx = i % 2 ? -7 : 7;
       d += ` C ${20 + dx} ${y + step * 0.33}, ${20 + dx} ${y + step * 0.66}, 20 ${y2}`;
     }
